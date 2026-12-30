@@ -2,25 +2,14 @@ const $=s=>document.querySelector(s),app=$('#app'),storeKey='probability-study-2
 const chapters=[
 ['随机事件与概率','事件运算 · 古典与几何概型 · 容斥','计算小题','随机事件部分按小题复习。古典概型仍会使用排列组合。第 4 讲十二重计数不考，复杂分拆放在低优先级区。'],
 ['条件概率与独立性','全概率 · 贝叶斯 · 独立性 · 两个案例','明确有大题','能口述、能列式、能算后验。第 7 讲的两个案例是大矩阵乘法和隐私调查。主观概率、完全图着色不考。'],
-['离散型随机变量','分布列 · 数字特征 · 四种常见分布','常见分布必考','重做分布表、编号估计与集卡。繁琐的期望理论证明、稀有事件和自助采样案例不考。'],
+['离散型随机变量','分布列 · 数字特征 · 四种常见分布','常见分布必考','常见离散分布必考。分布列归一化求常数、产品抽检、编号估计与集卡都在复习范围。繁琐的期望理论证明、稀有事件和自助采样案例不考。'],
 ['连续型随机变量','密度 · 正态与指数 · 一维变换','密度必考','密度规范性、分布函数、指数和正态是重点。一维函数变换可能考，二维和差更重要。'],
 ['多维随机向量','边缘与条件 · 独立性 · 和差分布','和差必考','联合、边缘、独立可以放进同一道题。一般条件密度要会算。乘积、商的分布及正态条件分布公式不考。'],
 ['多维随机向量的数字特征','协方差 · 相关系数 · 条件期望 · 正态向量','相关必考','相关系数可能出现在综合题里。多维正态的定义和性质要会，二维密度的完整背诵要求较低。'],
-['集中不等式与极限定理','概率界 · 大数定律 · 中心极限定理','概念与证明','掌握基础前三条和有界变量证明。Hölder 降低优先级。定理 7.7、7.8 的伯努利专门推导和 7.3 应用案例不考。两类极限定理按概念复习。'],
-['数理统计基础与抽样分布','统计量 · 三大分布 · 五大抽样定理','抽样定理必考','重点是认出分布、写对自由度和上侧分位点。Beta、Gamma 及相关特殊分布专题不列入主线。'],
+['集中不等式','概率界 · 大数定律 · 中心极限定理','概念与证明','掌握基础前三条和有界变量证明。Hölder 降低优先级。定理 7.7、7.8 的伯努利专门推导和 7.3 应用案例不考。两类极限定理按概念复习。'],
+['数理统计的基本概念','统计量 · 三大分布 · 五大抽样定理','抽样定理必考','重点是认出分布、写对自由度和上侧分位点。Beta、Gamma 及相关特殊分布专题不列入主线。'],
 ['参数估计','矩估计 · 极大似然 · 评价标准 · 区间估计','点估计重点','点估计练计算，区间估计掌握概念与枢轴变量法。第 29、30 讲的 EM 算法和贝叶斯估计不考，第二章贝叶斯公式仍要会。'],
-['假设检验','检验思想 · 两类错误 · 两种方法','只考概念','选择、填空为主，不出大题。第 33 讲复杂检验不作计算要求。本章没有指定作业，另配 3 道概念自测。']]
-const quiz=[
-['连续型随机变量取某个指定值的概率为零，所以这个值绝不可能出现。',false,'单点概率为零不等于空事件。'],
-['若两个互斥事件相互独立，至少一个事件的概率必须是 0。',true,'交概率为零，独立性要求两个概率的乘积也为零。'],
-['期望的可加性必须以独立为前提。',false,'只要期望存在且有限，线性就成立。'],
-['指数分布与几何分布都具有无记忆性。',true,'前者等待连续时间，后者等待离散试验次数。'],
-['三角形区域上联合密度为常数，就能推出两个变量独立。',false,'截线长度会随另一变量改变，支持域也要检查。'],
-['两个分量各自都服从正态且不相关，就一定独立。',false,'还需要联合正态等条件。令 X 标准正态，Y 为独立随机正负号乘 X，可得反例。'],
-['只凭中心极限定理就能保证在 n 等于 30 时近似误差小于 1%。',false,'渐近收敛不自动给出有限样本的误差界。'],
-['正态总体的样本均值与修正样本方差独立。',true,'这是从正态与卡方构造 t 的关键条件。'],
-['无偏估计量一定一致。',false,'每次都只取第一项来估计总体均值，虽无偏，误差一般不会随样本量缩小。'],
-['相同检验统计量、尾部和水平下，临界值法与 p 值法应给出一致结论。',true,'二者分别比较统计量和临界值、尾概率和显著性水平。']]
+['假设检验','检验思想 · 两类错误 · 两种方法','只考概念','选择、填空为主，不出大题。第 33 讲复杂检验不作计算要求。本章没有指定作业，另配 3 道补充概念题。']]
 const L=Lessons.map(([n,title,ref,body,formula,ex,sol,target],i)=>({n:+n,title,ref,body,formula,ex,sol,target,i})), Q=Questions.map(([id,t,stem,hint,sol])=>({id,n:parseInt(id),type:t.replace(/^[!~]/,''),rank:t[0]==='!'?'skip':t[0]==='~'?'extra':'core',stem,hint,sol,refs:Refs[id]||[]}))
 const by=id=>Q.find(q=>q.id===id),chL=n=>L.filter(l=>l.n===n),core=Q.filter(q=>q.rank==='core'),label=q=>q.n===10?'概念 '+q.id:q.id==='6.20b'?'6.20 乙':q.id==='6.20'?'6.20 甲':q.id
 const keyCounts={core:'主线练习',extra:'低优先级',skip:'非主线专题'},esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -40,29 +29,61 @@ function bell(mu=0,sigma=1,band=1.5,hero=false){
 }
 function home(){
  let count=L.filter(done).length,g=core.filter(good).length,b=Q.filter(wrong).length,l=L[state.last]||L[0],next=done(l)?L.find(x=>!done(x))||l:l
- app.innerHTML='<section class="hero">'+bell(0,1,1.5,true)+'<div class="eyebrow">期末复习　 /　全 10 章</div><h1>概率论与数理统计</h1><p>从第一条定义到最后一道作业，按章节学，再按题型练。</p><div class="buttons">'+btn(learn(next),count||state.last?'继续学习　第 '+next.n+' 章 →':'从第一章开始　→','pri')+btn(state.prev?'practice/'+(state.prevMode||'all')+'/'+state.prev:'practice',state.prev?'继续刷题':'按题型刷题','light')+'</div></section><div class="layout"><section><div class="row section"><h2>复习路线</h2><small>33 次课　·　'+L.length+' 个知识点　·　16 次作业</small></div><div class="chapters">'+chapters.map(([name,desc,focus],i)=>{
+ app.innerHTML='<section class="hero">'+bell(0,1,1.5,true)+'<div class="eyebrow">期末复习　 /　全 10 章</div><h1>概率论与数理统计</h1><p>按讲义过考点，按题型练习 16 次作业。</p><div class="buttons">'+btn('learn/all','全部考点　→','pri')+btn('symbols','分布与符号','light')+btn(state.prev?'practice/'+(state.prevMode||'all')+'/'+state.prev:'practice',state.prev?'继续刷题':'按题型刷题','light')+'</div></section><div class="layout"><section><div class="row section"><h2>讲义目录</h2><small>33 次课　·　'+L.length+' 节考点　·　16 次作业</small></div><div class="chapters">'+chapters.map(([name,desc,focus],i)=>{
  let n=i+1,ls=chL(n),d=ls.filter(done).length
  return '<a class="chapter" href="#'+learn(ls.find(x=>!done(x))||ls[0])+'"><span class="idx">'+(d===ls.length?'✓':two(n))+'</span><div><b>'+name+'</b>'+tag(focus,[2,5,6,8].includes(n)?'hot':'')+'<small>'+desc+'</small></div><div class="meta">'+d+' / '+ls.length+' 节</div><i>›</i></a>'
- }).join('')+'</div></section><aside><div class="card"><div class="row"><h3>我的进度</h3><small>本机保存</small></div><div class="ring" style="--p:'+Math.round(count/L.length*100)+'%"><b>'+Math.round(count/L.length*100)+'%</b></div><div class="row"><span>知识点已掌握</span><b>'+count+' / '+L.length+'</b></div>'+meter(count,L.length)+'<div class="row"><span>主线练习已通过</span><b>'+g+' / '+core.length+'</b></div>'+meter(g,core.length)+'<div class="row"><a href="#wrong">错题重练　→</a><b>'+b+' 题</b></div></div><div class="card asideNote"><h3>老师划的范围</h3><p>十章都有题。选择、填空、计算和证明都会出现。老师估计六成以上可能来自课本例题与作业，包括换数字或条件的题。</p><p class="dim">优先重做课堂例题与中等难度作业。章节标签提示侧重，不代表每个小节都必考。</p><p><a href="#guide">查看逐章范围与资料来源 →</a></p></div><div class="card"><h3>今日自测</h3><p id="daily"></p></div></aside></div>'
- let n=new Date().getDate()%10+1;$('#daily').innerHTML=quiz[n-1][0]+'<br>'+btn('learn/'+n+'/quiz','去判断 →','')
+ }).join('')+'</div></section><aside><div class="card"><div class="row"><h3>我的进度</h3><small>本机保存</small></div><div class="ring" style="--p:'+Math.round(count/L.length*100)+'%"><b>'+Math.round(count/L.length*100)+'%</b></div><div class="row"><span>考点已读</span><b>'+count+' / '+L.length+'</b></div>'+meter(count,L.length)+'<div class="row"><span>主线练习已通过</span><b>'+g+' / '+core.length+'</b></div>'+meter(g,core.length)+'<div class="row"><a href="#wrong">错题重练　→</a><b>'+b+' 题</b></div></div><div class="card asideNote"><h3>老师划的范围</h3><p>十章都有题。选择、填空、计算和证明都会出现。老师估计六成以上可能来自课本例题与作业，包括换数字或条件的题。</p><p class="dim">每章至少有一道选择或填空。章节标签提示侧重，不代表每个小节都必考。</p><p><a href="#guide">查看逐章范围与资料来源 →</a></p></div><div class="card"><h3>分布速查</h3><p>从 0-1 分布到抽样分布，按课件查记号、参数、取值与公式。</p><p>'+btn('symbols','查看全部 '+Dist.length+' 条 →','')+'</p></div></aside></div>'
 }
-function side(n){return '<aside class="side"><div class="eyebrow">章节目录</div>'+chapters.map(([s],i)=>'<a href="#learn/'+(i+1)+'" class="'+(n===i+1?'active':'')+'">'+two(i+1)+'　'+s+'</a>').join('')+'</aside>'}
-function test(n){
- let [q,right,ex]=quiz[n-1],v=state.tests[n]
- return '<div class="row"><h3>章末判断</h3><small>先独立判断，再查看解释</small></div><p>'+q+'</p><div class="buttons">'+act('judge:'+n+':1','正确',v===1?'pri':'btn')+act('judge:'+n+':0','错误',v===0?'pri':'btn')+'</div>'+(v===undefined?'':'<p>'+tag(!!v===right?'答对了':'再想一遍',!!v===right?'':'bad')+'　'+ex+'</p>')
+function display(s){
+ return '<div class="formula">'+s.split('。').filter(Boolean).map(t=>'<div class="equation">'+katex.renderToString(t.slice(1,-1),{displayMode:true,throwOnError:true,strict:'ignore',trust:false})+'</div>').join('')+'</div>'
 }
+function distribution(d,id,solo=false){
+ const [i,name,sig,meaning,f,prop]=d
+ return '<section class="distribution" id="d'+id+'"><div class="dTitle"><strong>'+esc(name)+'</strong>'+fmt(sig)+'</div><p>'+fmt(meaning)+'</p>'+display(f)+'<p>'+fmt(prop)+'</p>'+(solo?btn(learn(L[i]),'讲义 '+Sections[i].no+'　'+Sections[i].ref+' →','source'):'')+'</section>'
+}
+function symbols(id){
+ const basic=[
+ ['事件与条件','$\\Omega$ 为样本空间，$\\omega$ 为样本点。$AB$ 表示交，$\\bar A$ 表示对立事件，$P(A\\mid B)$ 是给定 $B$ 时 $A$ 的条件概率。'],
+ ['分布与密度','$p_k=P(X=x_k)$ 为单点概率。$F(x)=P(X\\leqslant x)$ 为分布函数。连续型变量的密度 $f(x)$ 对区间积分才得到概率。$\\Phi$ 专指标准正态分布函数。'],
+ ['数字特征','$\\mathrm{E}[X]$ 是期望，$\\operatorname{Var}(X)$ 是方差，$\\operatorname{Cov}(X,Y)$ 是协方差，$\\operatorname{Corr}(X,Y)$ 是相关系数。$\\mathrm{E}[X\\mid Y]$ 为条件期望。'],
+ ['样本与估计','$\\bar X$ 为样本均值。$S_0^2$ 用分母 $n$，修正方差 $S^2$ 用 $n-1$。$X_{\\langle k\\rangle}$ 是第 $k$ 小的样本值。$\\hat\\theta$ 表示对参数 $\\theta$ 的估计。'],
+ ['上侧分位数','$\\mu_\\alpha,\\chi^2_\\alpha(n),t_\\alpha(n),F_\\alpha(m,n)$ 右侧都留出概率 $\\alpha$。例如 $T\\sim t(8)$ 时 $P(T>t_{0.05}(8))=0.05$。'],
+ ]
+ app.innerHTML='<div class="reader">'+side(0)+'<section><div class="title"><div class="eyebrow">讲义记号　/　分布与数字特征</div><h1>分布与符号</h1><p>'+fmt('读作“服从”的 $\\sim$ 左边是随机变量，右边是分布名称及参数。例如 $X\\sim B(10,0.3)$ 表示做 10 次独立试验，每次成功概率为 0.3，$X$ 记录成功次数。')+'</p></div><div class="jump">'+Dist.map((d,i)=>btn('symbols/'+i,d[1],'chip')).join('')+'</div><div class="card glossary">'+basic.map(([s,v])=>'<div><b>'+s+'</b><p>'+fmt(v)+'</p></div>').join('')+'</div>'+Dist.map((d,i)=>distribution(d,i,true)).join('')+btn('learn/all','全部考点 →','pri')+'</section></div>'
+ if(id!==undefined&&Dist[+id])$('#d'+Number(id)).scrollIntoView()
+}
+function side(n){
+ return '<aside class="side"><div class="eyebrow">讲义目录</div>'+[['learn/all','全部考点'],['symbols','分布与符号']].map(([p,s],i)=>btn(p,s,n===(i?0:-1)?'active':'')).join('')+chapters.map(([s],i)=>btn('learn/'+(i+1),two(i+1)+'　'+s,n===i+1?'active':'')).join('')+'</aside>'
+}
+function lesson(t,all){
+ const s=Sections[t.i],ds=Dist.map((d,i)=>d[0]===t.i?distribution(d,i):'').join('')
+ const links=s.links.map(id=>btn('practice/ch'+t.n+'/'+id,label(by(id))+'　'+by(id).type,'chip')).join('')
+ return '<details class="lesson" id="l'+t.i+'" open><summary><span class="num">'+s.no+'</span><span>'+t.title+'</span></summary><div class="body"><div class="sources"><span>第 '+t.ref+'</span><b>'+s.ref+'</b>'+(window.lecturePages?act('page:'+t.i+':0','讲义原页 ↗','source'):'')+'</div>'+ds+(t.body?'<p>'+fmt(t.body)+'</p>':'')+'<p>'+fmt(s.detail)+'</p>'+display(t.formula)+'<div class="example"><p><b>例题</b>'+fmt(t.ex)+'</p><p><b>解</b>'+fmt(t.sol)+'</p></div>'+(links?'<div class="related"><small>'+(t.n===10?'补充概念题':([9,16].includes(t.i)?'相关方法练习':'对应作业'))+'</small>'+links+'</div>':'')+'<div class="buttons">'+act('done:'+t.i,done(t)?'✓ 已读':'标记已读','pri')+btn('symbols','分布与符号','')+(L[t.i+1]?btn(all?'learn/all/'+(t.i+1):learn(L[t.i+1]),'下一节 →',''):'')+'</div></div></details>'
+}
+const recording=['转写一 89–147 行','转写一 59–65、149–187 行','录音甲 20:12–21:03、23:50–24:16','录音甲 26:52–27:18、27:53–28:07','转写一 308–350 行 · 录音甲 31:41–32:30','转写一 352–394 行 · 录音甲 38:48–39:54','录音甲 39:55–43:00','转写一 417–460 行 · 录音甲 46:07–46:24、48:00 前后','录音甲 48:16–49:23 · 录音乙 00:00–00:51','录音乙 00:51–01:36 · 录音丙 00:08–00:54']
 function reading(n,focus){
- const ls=chL(n),l=ls.find(x=>String(x.i)===focus)||ls[0],ix=l.i
- state.last=ix;save()
- app.innerHTML='<div class="reader">'+side(n)+'<section><div class="title"><div class="eyebrow">第 '+two(n)+' 章　/　'+ls.length+' 个知识点</div><h1>'+chName(n)+'</h1><p>'+chapters[n-1][3]+'</p></div><div class="row"><span id="learncount"></span>'+act('expand','展开全部','')+'</div>'+ls.map(t=>'<details class="lesson" id="l'+t.i+'" '+(ix===t.i?'open':'')+'><summary><span class="num">'+(done(t)?'✓':n+'.'+(ls.indexOf(t)+1))+'</span>'+t.title+'</summary><div class="body"><div class="meta">第 '+t.ref+'　·　对应 '+(n===10?'概念自测':label(by(t.target)))+'</div><p>'+fmt(t.body)+'</p><div class="formula">'+fmt(t.formula)+'</div><div class="example"><b>例题</b>'+fmt(t.ex)+'<details><summary>展开解法</summary><p>'+fmt(t.sol)+'</p></details></div><div class="buttons">'+act('done:'+t.i,done(t)?'✓ 已掌握':'标记掌握','pri')+btn('practice/ch'+n+'/'+t.target,'练一道同类题')+(L[t.i+1]?btn(learn(L[t.i+1]),'下一节 →',''):'')+'</div></div></details>').join('')+([2,4,5,7].includes(n)?'<div class="card lab" id="lab"></div>':'')+'<div class="card quiz" id="quiz">'+test(n)+'</div><div class="row">'+btn('practice/ch'+n,'练习本章 '+core.filter(q=>q.n===n).length+' 题','pri')+(n<10?btn('learn/'+(n+1),'下一章 →'):btn('practice','进入作业刷题 →'))+'</div></section></div>'
+ const all=n===-1,ns=all?chapters.map((_,i)=>i+1):[n],ls=all?L:chL(n),l=ls.find(t=>String(t.i)===focus)||ls[0]
+ state.last=l.i;save()
+ const catalogue=all?'<div class="title"><div class="eyebrow">全 10 章　/　按讲义顺序</div><h1>期末考点全览</h1><p>章首标明录音中的考试要求，节号与页码对应讲义。每节列出定义、条件、公式、例题和相关作业。</p></div><div class="jump">'+chapters.map(([name],i)=>btn('learn/all/'+chL(i+1)[0].i,two(i+1)+' '+name,'chip')).join('')+'</div>':''
+ app.innerHTML='<div class="reader">'+side(n)+'<section>'+catalogue+'<div class="row"><span id="learncount"></span>'+btn('symbols','分布与符号 →','')+'</div>'+ns.map(j=>'<div class="title ctitle" id="c'+j+'"><div class="eyebrow">第 '+two(j)+' 章　/　'+chL(j).length+' 节</div><h1>'+chName(j)+'</h1><p>'+tag('录音划重点','hot')+' '+chapters[j-1][3]+'</p><small>范围依据　'+recording[j-1]+'</small></div>'+chL(j).map(t=>lesson(t,all)).join('')+(!all&&[2,4,5,7].includes(j)?'<div class="card lab" id="lab"></div>':'')+'<div class="row chend">'+btn('practice/ch'+j,'练习本章 '+core.filter(q=>q.n===j).length+' 题','pri')+(j<10?btn(all?'learn/all/'+chL(j+1)[0].i:'learn/'+(j+1),'下一章 →'):btn('practice','进入作业刷题 →'))+'</div>').join('')+'</section></div>'
  updateCount(n)
- document.querySelectorAll('.lesson').forEach(el=>el.ontoggle=()=>{if(el.open&&el.isConnected){state.last=Number(el.id.slice(1));save()}})
  if($('#lab'))lab(n)
- if(focus==='quiz')$('#quiz').scrollIntoView({block:'center'})
- else if(l!==ls[0])$('#l'+ix).scrollIntoView()
- if(innerWidth<=760) $('.side .active').parentElement.scrollLeft=$('.side .active').offsetLeft-40
+ if(focus!==undefined&&String(l.i)===focus){let first=l===chL(l.n)[0];document.getElementById(first?'c'+l.n:'l'+l.i).scrollIntoView()}
+ if(innerWidth<=760) $('.side').scrollLeft=$('.side .active').offsetLeft-40
 }
-function updateCount(n){$('#learncount').textContent='已掌握 '+chL(n).filter(done).length+' / '+chL(n).length}
+function updateCount(n){const ls=n===-1?L:chL(n);$('#learncount').textContent='已读 '+ls.filter(done).length+' / '+ls.length+' 节'}
+function originalPage(i,k){
+ const s=Sections[i],p=s.pp[k]
+ if(!p||!window.lecturePages)return
+ let d=$('#lecture')
+ if(!d){d=document.createElement('dialog');d.id='lecture';document.body.append(d)}
+ d.innerHTML='<div class="row">'+(k?act('page:'+i+':'+(k-1),'‹ 上一页',''):'<span></span>')+'<select aria-label="选择讲义页">'+s.pp.map(([page,j,b],v)=>'<option value="'+v+'" '+(k===v?'selected':'')+'>第 '+j+' 讲 · PDF '+b+' · 第 '+page+' 页</option>').join('')+'</select>'+(k<s.pp.length-1?act('page:'+i+':'+(k+1),'下一页 ›',''):'<span></span>')+act('endpage','关闭','')+'</div><div class="sheetview"><img alt="讲义第 '+p[0]+' 页" src="data:image/webp;base64,'+window.lecturePages[p[1]+'-'+p[2]]+'"></div>'
+ d.querySelector('select').onchange=e=>originalPage(i,+e.target.value)
+ d.querySelector('img').onclick=e=>e.target.classList.toggle('zoom')
+ if(!d.open)d.showModal()
+}
+
+
 function lab(n){
  const [title,variable,a,b,start]=({2:['贝叶斯实验 · 检测阳性可信吗','患病率（%）',1,50,5],4:['正态曲线 · 拖动区间端点','区间半宽（0.1 个标准差）',1,30,15],5:['几何法 · 两个均匀变量的和','阈值 z（每格 0.1）',0,20,9],7:['有限样本 · 比较概率界','样本量',10,500,100]})[n]
  $('#lab').innerHTML='<h3>'+title+'</h3><p id="view"></p><label>'+variable+'<input type="range" min="'+a+'" max="'+b+'" value="'+start+'"></label>'
@@ -77,8 +98,8 @@ function lab(n){
  };slider.oninput()
 }
 let group=[],current,mode,route
-function pick(q){return q.refs.length?q.refs.map(([w,p])=>'作业 '+w+' · 第 '+p+' 页').join(' / '):'新增自测 · 无指定作业'}
-function rank(q){return q.rank==='core'?(q.n===10?'概念自测':'作业改编'):keyCounts[q.rank]}
+function pick(q){return q.refs.length?q.refs.map(([w,p])=>'作业 '+w+' · 第 '+p+' 页').join(' / '):'补充概念题 · 无指定作业'}
+function rank(q){return q.rank==='core'?(q.n===10?'补充概念题':'作业改编'):keyCounts[q.rank]}
 function practice(scope='core',id='',order='topic',errors=false){
  if(!/^(?:ch(?:[1-9]|10)|(?:core|all|skip|extra)(?:\.\d*){0,4})$/.test(scope))scope=errors?'all':'core'
  order='topic'
@@ -98,7 +119,7 @@ function practice(scope='core',id='',order='topic',errors=false){
  let q=current,k=group.indexOf(q)
  function opts(key,items,v){return '<select id="'+key+'" aria-label="'+({chapter:'章节',week:'作业批次',type:'题型',status:'完成状态'})[key]+'">'+items.map(([id,s])=>'<option value="'+id+'" '+(String(id)===String(v||'')?'selected':'')+'>'+s+'</option>').join('')+'</select>'}
  function href(o){return route+'/'+scope+'/'+o.id+'/'+order}
- let page='<div class="title"><h1>'+(errors?'错题重练':'作业刷题')+'</h1><p>'+(errors?'标记为「已掌握」后移出错题本。':'16 次作业，152 个题次，150 道不同原题。主线按考查范围选题，另有 3 道假设检验自测。')+'</p></div>'
+ let page='<div class="title"><h1>'+(errors?'错题重练':'作业刷题')+'</h1><p>'+(errors?'标记为「已掌握」后移出错题本。':'16 次作业，152 个题次，150 道不同原题。主线按考查范围选题，另有 3 道假设检验补充题。')+'</p></div>'
  if(!errors)page+='<div class="tabs">'+[['core','主线练习'],['all','全部题目'],['extra','低优先级'],['skip','非主线专题']].map(([a,s])=>act('rank:'+a,s+' '+(a==='all'?Q.length:Q.filter(o=>o.rank===a).length),r===a?'active':'')).join('')+'</div>'
  page+='<div class="filters">'+opts('chapter',[['','全部章节'],...chapters.map((a,i)=>[i+1,(i+1)+' · '+a[0]])],c)+opts('week',[['','全部作业'],...Array.from({length:16},(_,i)=>[i+1,'第 '+(i+1)+' 次作业'])],w)+opts('type',[['','全部题型'],...types.map(a=>[allTypes.indexOf(a)+1,a])],t)+opts('status',[['','全部进度'],[1,'尚未掌握']],u)+'</div>'
  page+='<div class="row"><small id="groupCount">已掌握 '+group.filter(good).length+' / '+group.length+' 题</small><div class="buttons">'+act('shuffle','随机一题','')+act('clear','清除筛选','')+'</div></div>'
@@ -107,7 +128,7 @@ function practice(scope='core',id='',order='topic',errors=false){
  let status=good(q)?tag('已掌握'):wrong(q)?tag('待重练','bad'):''
  page+='<div class="layout qa"><section class="problem"><div class="row"><small>'+pick(q)+'　·　'+label(q)+'</small><small>'+(k+1)+' / '+group.length+'</small></div><h2>'+q.type+tag(rank(q),q.rank==='core'?'':'hot')+'<span id="mark">'+status+'</span></h2>'
  if(q.id==='9.23')page+='<div class="info">原作业密度的指数项疑漏负号，正号在给定区间无法归一化。以下按负号练习。</div>'
- page+='<div class="stem">'+fmt(q.stem)+'</div><textarea id="notes" aria-label="解题草稿" placeholder="写下思路或答案，草稿自动保存在本机…">'+esc(state.notes[q.id]||'')+'</textarea>'
+ page+='<div class="related">'+Sections.flatMap((t,i)=>t.links.includes(q.id)?[btn(learn(L[i]),t.no+' '+L[i].title,'chip')]:[]).join('')+btn('symbols','分布与符号','chip')+'</div><div class="stem">'+fmt(q.stem)+'</div><textarea id="notes" aria-label="解题草稿" placeholder="写下思路或答案，草稿自动保存在本机…">'+esc(state.notes[q.id]||'')+'</textarea>'
  if(window.originals?.[q.id])page+='<details id="original"><summary>对照课堂原题（仅离线版）</summary><small>下方提示和解法针对上方改编题，原题数据可能不同。</small><div id="paper"></div></details>'
  page+='<details><summary>第一步提示</summary><p>'+fmt(q.hint)+'</p></details><details id="solution"><summary>展开解法与答案</summary><p>'+fmt(q.sol)+'</p></details><div class="buttons">'+act('mark:bad','加入错题本')+act('mark:good','已掌握，下一题 →','pri')+'</div><hr class="divider"><div class="row">'+(k?btn(href(group[k-1]),'← 上一题',''):'<span></span>')+btn('learn/'+q.n,'复习第 '+q.n+' 章','')+(k+1<group.length?btn(href(group[k+1]),'下一题 →',''):btn('home','返回首页',''))+'</div></section>'
  page+='<aside><div class="card"><div class="row"><h3>题号导航</h3><small>共 '+group.length+' 题</small></div><div class="sheet">'+group.map(o=>'<a title="'+o.type+' / '+pick(o)+'" class="'+(o===q?'active ':'')+(state.marks[o.id]||'')+'" href="#'+href(o)+'">'+(o===q?'• ':'')+label(o).replace('概念 ','')+'</a>').join('')+'</div><p class="dim">绿色已掌握　红色待重练</p></div><div class="card"><h3>原题索引</h3><p class="dim">网页题目为同题型改编。第 6、7 次的 4.28、4.29 共用进度。6.20 甲和乙分别来自第 10、11 次，题干不同。</p><p>'+btn('guide','查看范围与题型清单 →','')+'</p></div></aside></div>'
@@ -122,19 +143,21 @@ function practice(scope='core',id='',order='topic',errors=false){
  let sheet=$('.sheet');sheet.scrollTop=$('.sheet .active').offsetTop-sheet.offsetTop-100}
 }
 function guide(){
- app.innerHTML='<div class="title"><h1>考试范围与题型索引</h1><p>按课堂录音确定范围，按讲义核对定义与例题。下方的题型可直接进入练习。</p></div><div class="card"><h3>怎样过一遍</h3><p>① 按十章顺序读定义，遮住解法做例题，完成章末判断。② 在主线刷题区按题型逐题做，草稿随题保存。③ 回到错题本，能独立完成后再点已掌握。</p><p>老师口述考试为 1 月 6 日 8:00–10:00，教室请以正式通知为准。每章都有题，题型包括选择、填空、计算与证明。主线标签反映复习范围，不保证具体原题出现。</p><p class="dim">资料包括 12 月 25 日课堂录音及两份转写、第 1–33 次讲义（第 8–9 次含合订版）、16 次作业。第 11 次两个文件题文一致。讲义定位按对应 PDF 页序，作业按书面页码。仅本机离线版含原题图。</p></div>'+chapters.map(([name,desc,f,scope],i)=>{
+ app.innerHTML='<div class="title"><h1>考试范围与题型索引</h1><p>按课堂录音确定范围，按讲义核对定义与例题。下方的题型可直接进入练习。</p></div><div class="card"><h3>录音中的考试要求</h3><p>'+btn('learn/all','全部考点 →','')+'　'+btn('symbols','分布与符号 →','')+'</p><p>老师口述考试为 1 月 6 日 8:00–10:00，教室请以正式通知为准。每章都有题，题型包括选择、填空、计算与证明。主线标签反映复习范围，不保证具体原题出现。</p><p class="dim">资料包括 12 月 25 日课堂录音及两份转写、第 1–33 次讲义（第 8–9 次含合订版）、16 次作业。第 11 次两个文件题文一致。页码按讲义和作业的书面页码标注。离线版可对照讲义原页和作业原题，网页例题与练习为自编或改编。</p></div>'+chapters.map(([name,desc,f,scope],i)=>{
  let n=i+1,qs=Q.filter(q=>q.n===n),all=[...new Set(Q.map(o=>o.type))]
- return '<div class="card"><div class="row"><h3>'+two(n)+'　'+name+tag(f)+'</h3>'+btn('learn/'+n,'去学习 →','')+'</div><p>'+scope+'</p><p class="dim">'+[...new Set(qs.map(q=>q.type))].map(t=>{let x=qs.filter(o=>o.type===t);return '<a class="item" href="#practice/all.'+n+'..'+(all.indexOf(t)+1)+'">'+t+'　'+(x.every(o=>o.rank!=='core')?tag(keyCounts[x[0].rank],'hot'):'')+'<small>'+x.map(label).join('　')+'</small></a>'}).join('')+'</p></div>'
+ return '<div class="card"><div class="row"><h3>'+two(n)+'　'+name+tag(f)+'</h3>'+btn('learn/'+n,'本章考点 →','')+'</div><p>'+scope+'</p><p class="dim">'+[...new Set(qs.map(q=>q.type))].map(t=>{let x=qs.filter(o=>o.type===t);return '<a class="item" href="#practice/all.'+n+'..'+(all.indexOf(t)+1)+'">'+t+'　'+(x.every(o=>o.rank!=='core')?tag(keyCounts[x[0].rank],'hot'):'')+'<small>'+x.map(label).join('　')+'</small></a>'}).join('')+'</p></div>'
  }).join('')
 }
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 function render(){
  const [r='home',a,b,c]=(location.hash.slice(1)||'home').split('/')
- let tabs=[['home','学习路线'],['learn','章节精读'],['practice','作业刷题'],['wrong','错题本'],['guide','考点索引']]
- $('#nav').innerHTML=tabs.map(([p,s])=>'<a class="'+(p===r?'active':'')+'" href="#'+(p==='learn'?learn(L[state.last]||L[0]):p)+'">'+s+'</a>').join('')
+ let tabs=[['home','首页'],['learn','全部考点'],['symbols','分布符号'],['practice','作业刷题'],['wrong','错题本'],['guide','题型索引']]
+ $('#nav').innerHTML=tabs.map(([p,s])=>'<a class="'+(p===r?'active':'')+'" href="#'+(p==='learn'?'learn/all':p)+'">'+s+'</a>').join('')
  document.title=(tabs.find(v=>v[0]===r)?.[1]||'学习路线')+' · 概率自习室'
  window.scrollTo(0,0)
- if(r==='learn')reading(chapters[+a-1]?+a:1,b)
+ if($('#lecture')?.open)$('#lecture').close()
+ if(r==='learn')reading(a==='all'?-1:chapters[+a-1]?+a:1,b)
+ else if(r==='symbols')symbols(a)
  else if(r==='practice'||r==='wrong')practice(a||(r==='wrong'?'all':'core'),b,c,r==='wrong')
  else if(r==='guide')guide()
  else home()
@@ -142,10 +165,11 @@ function render(){
 document.addEventListener('click',e=>{
  let target=e.target.closest('[data-act]');if(!target)return
  let [a,v,w]=target.dataset.act.split(':')
- if(a==='done'){
- let l=L[+v];state.done[v]=!state.done[v];save();target.textContent=done(l)?'✓ 已掌握':'标记掌握';$('#l'+v+' .num').textContent=done(l)?'✓':l.n+'.'+(chL(l.n).indexOf(l)+1);updateCount(l.n);toast(done(l)?'已保存学习进度':'已移回待学')
- }else if(a==='expand'){let open=target.textContent==='展开全部';document.querySelectorAll('.lesson').forEach(d=>{d.open=open;d.querySelector('.example details').open=open});target.textContent=open?'全部收起':'展开全部'}
- else if(a==='judge'){state.tests[v]=+w;save();$('#quiz').innerHTML=test(+v)}
+ if(a==='page')originalPage(+v,+w)
+ else if(a==='endpage')$('#lecture').close()
+ else if(a==='done'){
+ let l=L[+v];state.last=l.i;state.done[v]=!state.done[v];save();target.textContent=done(l)?'✓ 已读':'标记已读';updateCount(location.hash.startsWith('#learn/all')?-1:l.n);toast('已保存阅读进度')
+ }
  else if(a==='mark'){
  let k=group.indexOf(current),next=group[k+1]
  state.marks[current.id]=v;save()
@@ -176,9 +200,10 @@ $('#file').onchange=async e=>{try{
  }catch{toast('无法识别该进度文件')}finally{e.target.value=''}}
 function search(){
  let s=$('#query').value.toLowerCase().trim(),isId=/^\d+\.\d+$/.test(s)
- let links=L.filter(l=>!isId&&[l.title,l.body,l.ex,l.ref].join(' ').toLowerCase().includes(s)).map(l=>[learn(l),'第 '+l.n+' 章　'+l.title,'第 '+l.ref])
+ let links=L.filter(l=>(isId?Sections[l.i].no===s:[l.title,l.body,l.ex,l.ref,l.formula,Sections[l.i].detail,Sections[l.i].ref,Sections[l.i].no].join(' ').toLowerCase().includes(s))).map(l=>[learn(l),Sections[l.i].no+'　'+l.title,'第 '+l.ref])
  let qs=Q.filter(q=>isId?q.id.replace('b','')===s:[q.id,q.type,q.stem,pick(q)].join(' ').toLowerCase().includes(s)).map(q=>['practice/all/'+q.id,label(q)+'　'+q.type,pick(q)+' · '+rank(q)])
- $('#results').innerHTML=[...links,...qs].map(([p,t,d])=>'<a class="item" href="#'+p+'">'+esc(t)+'<small>'+esc(d)+'</small></a>').join('')||'<p>暂无匹配，试试作业题号或知识点名称。</p>'
+ let ds=Dist.flatMap((d,i)=>!isId&&[d[1],d[2],d[3],katex.renderToString(d[2].slice(1,-1),{output:'html'}).replace(/<[^>]+>/g,'')].join(' ').toLowerCase().includes(s)?[['symbols/'+i,d[1],'分布与符号 · '+Sections[d[0]].ref]]:[])
+ $('#results').innerHTML=[...ds,...links,...qs].map(([p,t,d])=>'<a class="item" href="#'+p+'">'+esc(t)+'<small>'+esc(d)+'</small></a>').join('')||'<p>暂无匹配，试试作业题号或知识点名称。</p>'
 }
 $('#search').onclick=()=>{$('#query').value='';search();$('#finder').showModal();$('#query').focus()}
 $('#query').oninput=search;$('#results').onclick=e=>{if(e.target.closest('a'))$('#finder').close()}
